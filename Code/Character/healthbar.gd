@@ -13,14 +13,17 @@ func setup_hp():
 	clean_current_representation()
 	draw_hearts()
 
+# healing
 func heal(healamount):
 	current_hp += healamount
 	setup_hp()
 
+# take damage
 func hit(hitamount):
 	current_hp -= hitamount
 	setup_hp()
 
+# getting how much hp current char has
 func validate_hp():
 	current_hp = [current_hp, max_hp].min()
 	if current_hp <= 0:
@@ -37,6 +40,7 @@ func clean_current_representation():
 	for child in $HBoxContainer.get_children():
 		child.queue_free()
 
+# This updates the heart icons
 func draw_hearts():
 	for x in current_hp:
 		var heart_instance = heart_scene.instantiate()

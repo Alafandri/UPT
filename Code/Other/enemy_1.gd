@@ -1,10 +1,29 @@
 extends CharacterBody2D
 
-@onready var damage_area: Area2D = $DamageArea
+@onready var damageArea: Area2D = $DamageArea
+
+var maxHp = 3
+var currentHp = maxHp
+
+func _ready() -> void:
+	add_to_group("enemy")
 
 func _physics_process(_delta: float) -> void:
-	for body in damage_area.get_overlapping_bodies():
+	for body in damageArea.get_overlapping_bodies():
 		if body.is_in_group("player"):
 			body.hit()
-			var knockback_direction = (body.global_position - global_position).normalized()
-			body.apply_knockback(knockback_direction, 450.0, 0.12)
+			var knockbackDirection = (body.global_position - global_position).normalized()
+			body.applyKnockback(knockbackDirection, 450.0, 0.12)
+
+# take damage
+func hit(hitamount):
+	currentHp -= hitamount
+	modulate = Color(10, 10, 10) # flash
+	var tween := create_tween()
+	tween.tween_property(self, "modulate", Color.WHITE, 0.15)
+	if currentHp <= 0:
+		await tween.finished
+		die()
+
+func die() -> void:
+	queue_free()

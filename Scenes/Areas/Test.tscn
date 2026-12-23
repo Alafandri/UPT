@@ -116,11 +116,12 @@ sources/0 = SubResource("TileSetAtlasSource_ytybu")
 
 [node name="PhantomCamera2D" type="Node2D" parent="." unique_id=965169626 node_paths=PackedStringArray("follow_target", "follow_path")]
 top_level = true
-position = Vector2(279.9617, 171.38242)
+position = Vector2(279.86426, 144.38277)
 script = ExtResource("1_smrth")
 follow_mode = 4
 follow_target = NodePath("../player")
 follow_path = NodePath("../Path2D")
+zoom = Vector2(0.9, 0.9)
 tween_resource = SubResource("Resource_gul0k")
 follow_offset = Vector2(0, -95)
 follow_damping = true
@@ -132,7 +133,8 @@ metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 [node name="Camera2D" type="Camera2D" parent="." unique_id=362774327]
 physics_interpolation_mode = 1
 top_level = true
-position = Vector2(279.9617, 171.38242)
+position = Vector2(279.86426, 144.38277)
+zoom = Vector2(0.9, 0.9)
 
 [node name="Wind" type="GPUParticles2D" parent="Camera2D" unique_id=1280036359]
 visible = false
@@ -149,7 +151,6 @@ trail_lifetime = 0.6
 process_material = SubResource("ParticleProcessMaterial_jm024")
 
 [node name="Sparkle" type="GPUParticles2D" parent="Camera2D" unique_id=1412826579]
-visible = false
 position = Vector2(1128.0808, -299.84717)
 scale = Vector2(16.310415, 4.88)
 amount = 50
@@ -162,6 +163,7 @@ script = ExtResource("3_fqfv4")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="Path2D" type="Path2D" parent="." unique_id=1620812733]
+position = Vector2(0, -27)
 curve = SubResource("Curve2D_25fe4")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=175667046]
